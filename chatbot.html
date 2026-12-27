@@ -1,0 +1,139 @@
+<!DOCTYPE html> <!-- to use moder version of html -->
+<html>
+  <head>
+    <title>Chatbot</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script> 
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+    <script type="text/babel">
+
+      function ChatInput()
+      {
+        return (
+          <>
+            <input 
+              placeholder="send a message to chatbot" 
+              size="30"
+            />
+            <button>send</button>
+          </>
+        );
+
+      }
+
+      function ChatMessage(props)  //
+      {
+        console.log(props)
+        // const message = props.message;
+        // const sender = props.sender;
+        const{message, sender} = props;  //->destructuring
+
+        let imagetype = "user.png";
+        if(sender === 'robot')
+        {
+          imagetype = "robot.png";
+          /*return(
+            <div>
+              <img src={imagetype} width="50"/>
+              {message}
+            </div>
+          );*/
+        }
+        
+        return(
+          <div>
+            {sender === 'robot' && (
+              <img src={imagetype} width="50"/>
+            )}
+            {message}
+            {sender === 'user' && (
+              <img src={imagetype} width="50"/>
+            )}
+          </div>
+        );
+      
+      }
+
+      function App()
+      {
+        // {ChatInput()} to <ChatInput></ChatInput> calling function to component syntax, like creating own html element
+        return (
+          <>
+            <ChatInput/> 
+            <ChatMessage 
+                message="Hello chatbot" 
+                sender="user"
+            />
+            <ChatMessage 
+                message="Hello, How can I help you?"  
+                sender="robot"
+            />
+            <ChatMessage 
+                message="can you get me todays date?"
+                sender="user"
+            />
+            <ChatMessage 
+                message="Today is December 27" 
+                sender="robot"
+            />
+          </>
+        );
+      }
+      
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App/>);
+    </script>
+  </body>
+</html>
+
+  <!-- 
+component - a piece of website like textbox, chatmessages
+it is better to split up the website into pieces. so we can work on a small piece of the websit at a time
+component name must start with a capital letter- > pascal case
+
+for normal html no need of closing </input> tag, 
+but jsx is more strict than normal html. all ele need closing or slef closing tag
+
+
+"ChatInput() : <ChatInput><ChatInput> - this is called component syntax"
+
+{ChatInput()} to <ChatInput/> calling function to component syntax, like creating own html element
+
+
+ <ChatMessage message="Hello chatbot"/>
+ every component function get one parameter up here called props
+ props- > it is an object, contains all the paremeter given in component syntax(method calling)
+ props make our component reusable
+
+ destructuring
+  const message = props.message;
+  const sender = props.sender;
+  const{message, sender} = props;
+
+  ChatMessage(props){  const{message, sender} = props;  } -> ChatMessage({message, sender}){}
+
+  guard operator(&&)
+
+   {if sender === 'robot'}  -> we can not put if statement in jsx, we need to use the guard operator to achieve this.
+   const result = value1 && value2;
+   if value1 is true, the result will be value2
+
+
+   React = external library that helps us create websites easier
+   it let us work on a small piece of the website at a time
+
+
+   At this lesson
+   1) Component = a piece of the website
+   2) Componet = create our own html elements
+   3)started the chatbot project
+   4)split the chatbot into <chatInput><ChatMessage>
+   5) props = make components reusable
+   6) Destructuring, Guard Operator(&&)
+   7) code cleanup
+   8) Created <App> component, which represnts entire application
+-->
