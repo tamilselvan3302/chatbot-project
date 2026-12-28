@@ -9,17 +9,59 @@
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
 
+     <script src="https://unpkg.com/supersimpledev/chatbot.js"></script> 
+
     <script type="text/babel">
 
-      function ChatInput()
+      function ChatInput({chatMessagesAttr, setChatMessagesAttr})
       {
+        const [inputText, setInputText] = React.useState('');
+
+        function saveInputText(event){
+            console.log(event.target.value);
+            setInputText(event.target.value);
+        }
+
+        function sendMessage()
+        {
+           console.log(inputText);
+
+           const newChatMessages= [
+          ...chatMessagesAttr, // spread operator
+          {
+            msg : inputText,
+            sdr : 'user',
+            id : crypto.randomUUID()
+          }
+        ]
+           setChatMessagesAttr(newChatMessages);   
+
+        
+
+        const response = Chatbot.getResponse(inputText);
+        console.log(response);
+        setChatMessagesAttr([
+          ...newChatMessages, // spread operator
+          {
+            msg : response,
+            sdr : 'robot',
+            id : crypto.randomUUID()
+          }
+        ]);  
+
+
+        setInputText('');
+        }
+        
         return (
           <>
             <input 
               placeholder="send a message to chatbot" 
               size="30"
+              onChange={saveInputText}
+              value={inputText}
             />
-            <button>send</button>
+            <button onClick={sendMessage}>send</button>
           </>
         );
 
@@ -58,28 +100,88 @@
       
       }
 
+    
+      function ChatMessagesTag({chatMessagesAttr})
+      {
+        
+      function sendMessage()
+      {
+        console.log("send message");
+        setChatmessages([
+          ...chatMessagesAttr, // spread operator
+          {
+            msg : 'test',
+            sdr : 'user',
+            id : crypto.randomUUID()
+          }
+        ]);
+        // chatmessages.push({
+        //   msg : 'text',
+        //   sdr : 'user',
+        //   id : crypto.randomUUID()
+        // });
+        // console.log(chatmessages);
+
+      }
+       // const chatMessageComponents = chatmessages.map((chatmessage)=>{
+      //   return (<ChatMessage 
+      //           message={chatmessage.msg}
+      //           sender={chatmessage.sdr}
+      //       />);
+      // });
+      return(
+            <>  
+              <button onClick={sendMessage}>Send Message</button>
+              {chatMessagesAttr.map((chatmessage)=>{
+                      return (<ChatMessage 
+                                  message={chatmessage.msg}
+                                  sender={chatmessage.sdr}
+                                  key={chatmessage.id}
+                            />);
+                  })}
+            </>     
+            );
+
+
+      }
+
       function App()
       {
+        const [chatMessages, setChatMessages] = React.useState([{
+              msg: 'Hello chatbot',
+              sdr: 'user',
+              id: 'id1'
+        },
+        {
+             msg: 'Hello, How can I help you?',
+             sdr: 'robot',
+              id: 'id2'
+        },
+        {
+             msg: 'can you get me todays date?',
+             sdr: 'user',
+              id: 'id3'
+        },
+        {
+             msg: 'Today is December 27',
+             sdr: 'robot',
+              id: 'id4'
+        }
+      ]);
+        // const chatMessages = array[0]
+        // const setChatMessages = array[1];  //updater function
+
+        
         // {ChatInput()} to <ChatInput></ChatInput> calling function to component syntax, like creating own html element
         return (
           <>
-            <ChatInput/> 
-            <ChatMessage 
-                message="Hello chatbot" 
-                sender="user"
-            />
-            <ChatMessage 
-                message="Hello, How can I help you?"  
-                sender="robot"
-            />
-            <ChatMessage 
-                message="can you get me todays date?"
-                sender="user"
-            />
-            <ChatMessage 
-                message="Today is December 27" 
-                sender="robot"
-            />
+            <ChatInput 
+              chatMessagesAttr={chatMessages}
+              setChatMessagesAttr={setChatMessages}
+            /> 
+            <ChatMessagesTag
+              chatMessagesAttr={chatMessages}
+            /> 
           </>
         );
       }
@@ -136,4 +238,40 @@ but jsx is more strict than normal html. all ele need closing or slef closing ta
    6) Destructuring, Guard Operator(&&)
    7) code cleanup
    8) Created <App> component, which represnts entire application
+
+
+
+   Warning: Each child in a list should have a unique "key" prop.
+    if  we array of component, we need to give a key property for each components
+
+    Event Handler =  run a function. when we intract with the website
+
+    JSX syntax	Meaning
+      onClick={greet}	Calls function when clicked
+      onClick={greet()}	Calls function immediately during rendering
+      onClick={() => greet()}	Calls function when clicked
+      "onClick={() => greet(""John"")}"	Calls function with argument when clicked
+
+
+  State = data that is connected to the html
+  when we update this(chatmessages array) data, it will update the html
+  chatmessages array - need to convert this to state
+  To update html we need to use React.useState(); return array
+    array[0]= value, array[1]= updater functioon
+    need to use the updater function to update the html
+    In react, we cannot update the datadirectly, we should always create a copy and then need to modify the copy
+
+spread operater(...)=  takes the values in an array and copies them into a new array[spreading(copying) them out]
+
+   
+in react , we donot use the dom manually, react is managing the website, if do dom manually using js, will interface
+with react
+
+state =  save the data change over time
+
+
+lifiting the stateup
+
+controlled input = resting the input to empty by value attribute
+
 -->
