@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>3a</title>
+    </head>
+    <body>
+        <div class="js-container"></div>
+        <script src="https://unpkg.com/supersimpledev/react.js"></script> 
+        <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+        <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+        <script type="text/babel">
+            function Counter({count, setCount})
+            {
+                const [timeText, setTimeText] = React.useState("times"); 
+                function countupdate()
+                {
+                    if(count==0)
+                    {
+                      setTimeText("time")
+                    }
+                    else
+                    {
+                        setTimeText("times")
+                    }
+                    setCount(count+1)
+                    console.log("clicked");
+                }
+
+                 return(<button onClick={()=>countupdate()}>clicked {count} {count==1 ? "time" : "times"}</button>);
+                 // return(<button onClick={()=>countupdate()}>clicked {count} {timeText}</button>);
+            }
+
+            function Reset({count, setCount})
+            {
+                function reset()
+                {
+                     setCount(0)
+                }
+                return(<button onClick={()=>reset()}>Reset</button>);
+            }
+
+            function App()
+            {
+                const [count, setCount] = React.useState(0); 
+                return(
+                    <>
+                        <Counter
+                           count= {count}
+                           setCount= {setCount}
+                        />
+                        <Counter
+                           count= {count}
+                           setCount= {setCount}
+                        />
+                        <Reset
+                           count= {count}
+                           setCount= {setCount}
+                        />
+                        
+                    </>
+                );
+            }
+
+
+            const container = document.querySelector(".js-container");
+            ReactDOM.createRoot(container).render(<App/>)
+        </script>
+
+    </body>
+</html>

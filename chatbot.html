@@ -131,7 +131,7 @@
       // });
       return(
             <>  
-              <button onClick={sendMessage}>Send Message</button>
+              {/* <button onClick={sendMessage}>Send Message</button>*/}
               {chatMessagesAttr.map((chatmessage)=>{
                       return (<ChatMessage 
                                   message={chatmessage.msg}
@@ -273,5 +273,16 @@ state =  save the data change over time
 lifiting the stateup
 
 controlled input = resting the input to empty by value attribute
+
+
+At this lesson
+1)save the data(using arrays and objects)
+2)Generate the html(using .map() and key prop)
+3)make it interactive, using onclick and onChange
+4)state = data that changes over time, and is connected to the html
+5)updater function = update the state and update the html
+6) Array destructuring
+7)Lifting the state up = share state between components
+8)Made <ChatInput> interactive
 
 -->
