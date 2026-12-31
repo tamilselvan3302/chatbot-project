@@ -16,15 +16,23 @@
       function ChatInput({chatMessagesAttr, setChatMessagesAttr})
       {
         const [inputText, setInputText] = React.useState('');
+        const [isLoading, setIsLoading] = React.useState(false);
 
         function saveInputText(event){
             console.log(event.target.value);
             setInputText(event.target.value);
         }
 
-        function sendMessage()
+        async function sendMessage()
         {
-           console.log(inputText);
+            console.log(inputText);
+            setInputText('');
+            console.log("empty set");
+            console.log(inputText);
+            if(isLoading || inputText ==='')
+            {
+              return;
+            }
 
            const newChatMessages= [
           ...chatMessagesAttr, // spread operator
@@ -34,11 +42,19 @@
             id : crypto.randomUUID()
           }
         ]
-           setChatMessagesAttr(newChatMessages);   
+           setIsLoading(true);
+           setChatMessagesAttr([...newChatMessages,
+            {
+              msg : "Loading...",
+              sdr : 'robot',
+              id : crypto.randomUUID()
+            }
+           ]);   
+
 
         
 
-        const response = Chatbot.getResponse(inputText);
+        const response = await Chatbot.getResponseAsync(inputText);
         console.log(response);
         setChatMessagesAttr([
           ...newChatMessages, // spread operator
@@ -49,8 +65,23 @@
           }
         ]);  
 
+        setIsLoading(false);
 
-        setInputText('');
+
+        }
+
+        function sendMessageOnEnter(event)
+        {
+            if(event.key === "Enter")
+            {
+              console.log("Enter key pressed");
+              sendMessage();
+            }
+            else if(event.key === "Escape")
+            {
+              console.log("Escape key pressed");
+              setInputText('');
+            }
         }
         
         return (
@@ -59,6 +90,7 @@
               placeholder="send a message to chatbot" 
               size="30"
               onChange={saveInputText}
+              onKeyDown={sendMessageOnEnter}
               value={inputText}
             />
             <button onClick={sendMessage}>send</button>
