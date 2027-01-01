@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>Chatbot</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <div class="js-container"></div>
@@ -84,17 +85,21 @@
             }
         }
         
-        return (
-          <>
+        return ( 
+          <div className='chat-input-conatiner'>
             <input 
-              placeholder="send a message to chatbot" 
+              placeholder="Send a message to Chatbot" 
               size="30"
               onChange={saveInputText}
               onKeyDown={sendMessageOnEnter}
               value={inputText}
+              className='chat-input'
             />
-            <button onClick={sendMessage}>send</button>
-          </>
+            <button 
+                onClick={sendMessage}
+                className="send-button"
+            >Send</button>
+          </div>
         );
 
       }
@@ -119,13 +124,15 @@
         }
         
         return(
-          <div>
+          <div className={sender === 'robot' ? "chat-message-robot" : "chat-message-user"}>
             {sender === 'robot' && (
-              <img src={imagetype} width="50"/>
+              <img src={imagetype} className='chat-message-profile'/>
             )}
-            {message}
+            <div className="chat-message-text">
+              {message}
+            </div>
             {sender === 'user' && (
-              <img src={imagetype} width="50"/>
+              <img src={imagetype} className='chat-message-profile'/>
             )}
           </div>
         );
@@ -135,6 +142,19 @@
     
       function ChatMessagesTag({chatMessagesAttr})
       {
+
+        const chatMesssagesRef = React.useRef(null);
+
+        React.useEffect(()=>{
+          console.log("messages updated");
+           console.log(chatMesssagesRef.current);
+           const containerElem = chatMesssagesRef.current;
+           if(containerElem)
+           {
+             containerElem.scrollTop = containerElem.scrollHeight;
+           }
+          
+        },[chatMessagesAttr]);
         
       function sendMessage()
       {
@@ -162,7 +182,7 @@
       //       />);
       // });
       return(
-            <>  
+            <div className='chat-messages-container' ref={chatMesssagesRef}>
               {/* <button onClick={sendMessage}>Send Message</button>*/}
               {chatMessagesAttr.map((chatmessage)=>{
                       return (<ChatMessage 
@@ -171,7 +191,7 @@
                                   key={chatmessage.id}
                             />);
                   })}
-            </>     
+            </div>     
             );
 
 
@@ -179,7 +199,8 @@
 
       function App()
       {
-        const [chatMessages, setChatMessages] = React.useState([{
+        const [chatMessages, setChatMessages] = React.useState([
+          {
               msg: 'Hello chatbot',
               sdr: 'user',
               id: 'id1'
@@ -206,15 +227,15 @@
         
         // {ChatInput()} to <ChatInput></ChatInput> calling function to component syntax, like creating own html element
         return (
-          <>
+          <div className="app-container">
+              <ChatMessagesTag
+                chatMessagesAttr={chatMessages}
+              /> 
             <ChatInput 
               chatMessagesAttr={chatMessages}
               setChatMessagesAttr={setChatMessages}
             /> 
-            <ChatMessagesTag
-              chatMessagesAttr={chatMessages}
-            /> 
-          </>
+          </div>
         );
       }
       
